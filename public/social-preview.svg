@@ -1,0 +1,129 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Happy 29th! Still 25</title>
+  <desc id="desc">Birthday preview card with fireworks and the message Official age: 29. Accepted age: 25.</desc>
+  <defs>
+    <linearGradient id="bg" x1="80" y1="60" x2="1120" y2="570" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0E1338" />
+      <stop offset="0.5" stop-color="#1A1144" />
+      <stop offset="1" stop-color="#2F0E37" />
+    </linearGradient>
+    <linearGradient id="gold" x1="349" y1="177" x2="860" y2="390" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7B500" />
+      <stop offset="0.5" stop-color="#FFE58A" />
+      <stop offset="1" stop-color="#FF8A1D" />
+    </linearGradient>
+    <linearGradient id="accent" x1="337" y1="258" x2="870" y2="468" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF56A5" />
+      <stop offset="1" stop-color="#3EC7FF" />
+    </linearGradient>
+    <radialGradient id="glowLeft" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(219 136) rotate(90) scale(184)">
+      <stop stop-color="#FFE58A" stop-opacity="0.35" />
+      <stop offset="1" stop-color="#FFE58A" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowRight" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(964 152) rotate(90) scale(220)">
+      <stop stop-color="#3EC7FF" stop-opacity="0.35" />
+      <stop offset="1" stop-color="#3EC7FF" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowBottom" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(597 518) rotate(90) scale(250)">
+      <stop stop-color="#FF56A5" stop-opacity="0.25" />
+      <stop offset="1" stop-color="#FF56A5" stop-opacity="0" />
+    </radialGradient>
+    <filter id="softShadow" x="268" y="100" width="665" height="426" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix" />
+      <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
+      <feOffset dy="18" />
+      <feGaussianBlur stdDeviation="24" />
+      <feComposite in2="hardAlpha" operator="out" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.0196078 0 0 0 0 0.00784314 0 0 0 0 0.109804 0 0 0 0.45 0" />
+      <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_1" />
+      <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_1" result="shape" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="630" rx="36" fill="url(#bg)" />
+  <circle cx="219" cy="136" r="184" fill="url(#glowLeft)" />
+  <circle cx="964" cy="152" r="220" fill="url(#glowRight)" />
+  <circle cx="597" cy="518" r="250" fill="url(#glowBottom)" />
+
+  <g opacity="0.95">
+    <g stroke="#FFE58A" stroke-linecap="round">
+      <path d="M171 94L171 54" stroke-width="6" />
+      <path d="M171 94L145 66" stroke-width="5" />
+      <path d="M171 94L197 66" stroke-width="5" />
+      <path d="M171 94L133 94" stroke-width="5" />
+      <path d="M171 94L209 94" stroke-width="5" />
+      <path d="M171 94L146 123" stroke-width="5" />
+      <path d="M171 94L196 123" stroke-width="5" />
+      <circle cx="171" cy="94" r="10" fill="#FFE58A" stroke-width="0" />
+    </g>
+    <g stroke="#FF56A5" stroke-linecap="round">
+      <path d="M978 101L978 54" stroke-width="6" />
+      <path d="M978 101L950 73" stroke-width="5" />
+      <path d="M978 101L1006 73" stroke-width="5" />
+      <path d="M978 101L938 101" stroke-width="5" />
+      <path d="M978 101L1018 101" stroke-width="5" />
+      <path d="M978 101L952 129" stroke-width="5" />
+      <path d="M978 101L1004 129" stroke-width="5" />
+      <circle cx="978" cy="101" r="10" fill="#FF56A5" stroke-width="0" />
+    </g>
+    <g stroke="#3EC7FF" stroke-linecap="round">
+      <path d="M1045 189L1045 150" stroke-width="5" />
+      <path d="M1045 189L1020 164" stroke-width="4" />
+      <path d="M1045 189L1070 164" stroke-width="4" />
+      <path d="M1045 189L1008 189" stroke-width="4" />
+      <path d="M1045 189L1082 189" stroke-width="4" />
+      <path d="M1045 189L1021 214" stroke-width="4" />
+      <path d="M1045 189L1069 214" stroke-width="4" />
+      <circle cx="1045" cy="189" r="8" fill="#3EC7FF" stroke-width="0" />
+    </g>
+  </g>
+
+  <g opacity="0.85">
+    <circle cx="130" cy="224" r="7" fill="#FF56A5" />
+    <circle cx="214" cy="250" r="6" fill="#3EC7FF" />
+    <circle cx="278" cy="198" r="8" fill="#FFE58A" />
+    <circle cx="934" cy="243" r="7" fill="#FFE58A" />
+    <circle cx="1022" cy="259" r="6" fill="#FF56A5" />
+    <circle cx="1082" cy="225" r="8" fill="#3EC7FF" />
+    <rect x="241" y="459" width="12" height="12" rx="3" transform="rotate(19 241 459)" fill="#FFE58A" />
+    <rect x="928" y="452" width="12" height="12" rx="3" transform="rotate(-21 928 452)" fill="#3EC7FF" />
+    <rect x="1039" y="430" width="12" height="12" rx="3" transform="rotate(12 1039 430)" fill="#FF56A5" />
+    <rect x="149" y="445" width="12" height="12" rx="3" transform="rotate(-16 149 445)" fill="#FF56A5" />
+  </g>
+
+  <g filter="url(#softShadow)">
+    <rect x="316" y="130" width="568" height="330" rx="34" fill="#100D29" fill-opacity="0.88" stroke="#FFFFFF" stroke-opacity="0.08" />
+  </g>
+
+  <text x="348" y="192" fill="#F7B500" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" letter-spacing="5.4">
+    FOREVER 25 FIREWORKS
+  </text>
+  <text x="348" y="296" fill="url(#gold)" font-family="Arial, Helvetica, sans-serif" font-size="88" font-weight="800">
+    HAPPY 29TH!
+  </text>
+  <text x="348" y="372" fill="url(#accent)" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="700">
+    ...still 25
+  </text>
+  <text x="348" y="423" fill="#E8DFFF" fill-opacity="0.9" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="500">
+    Fireworks, jokes, and one official conclusion.
+  </text>
+
+  <g>
+    <rect x="348" y="473" width="404" height="66" rx="18" fill="#171438" stroke="#FFFFFF" stroke-opacity="0.08" />
+    <text x="382" y="514" fill="#FFF6CF" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700">
+      Official age: 29
+    </text>
+    <text x="596" y="514" fill="#7ED9FF" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700">
+      Accepted age: 25
+    </text>
+  </g>
+
+  <g opacity="0.9">
+    <circle cx="872" cy="512" r="12" fill="#F7B500" />
+    <circle cx="909" cy="512" r="12" fill="#FF56A5" />
+    <circle cx="946" cy="512" r="12" fill="#3EC7FF" />
+    <path d="M866 476L878 452L890 476H866Z" fill="#FFE58A" />
+    <path d="M904 452L916 476H892L904 452Z" fill="#FF56A5" />
+    <path d="M946 452L958 476H934L946 452Z" fill="#3EC7FF" />
+  </g>
+</svg>
