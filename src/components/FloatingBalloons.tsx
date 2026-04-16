@@ -1,4 +1,6 @@
-import { useMemo } from "react";
+import { memo, useMemo } from "react";
+
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 
 const BALLOON_COLORS = [
   "from-party-gold to-party-orange",
@@ -9,15 +11,20 @@ const BALLOON_COLORS = [
 ];
 
 const FloatingBalloons = ({ count = 12 }: { count?: number }) => {
-  const balloons = useMemo(() =>
-    Array.from({ length: count }, (_, i) => ({
-      id: i,
-      left: Math.random() * 100,
-      delay: Math.random() * 15,
-      duration: 12 + Math.random() * 10,
-      size: 30 + Math.random() * 25,
-      color: BALLOON_COLORS[Math.floor(Math.random() * BALLOON_COLORS.length)],
-    })), [count]);
+  const prefersReducedMotion = useReducedMotion();
+  const balloonCount = prefersReducedMotion ? Math.ceil(count / 2) : count;
+  const balloons = useMemo(
+    () =>
+      Array.from({ length: balloonCount }, (_, i) => ({
+        id: i,
+        left: Math.random() * 100,
+        delay: Math.random() * 15,
+        duration: 12 + Math.random() * 10,
+        size: 30 + Math.random() * 25,
+        color: BALLOON_COLORS[Math.floor(Math.random() * BALLOON_COLORS.length)],
+      })),
+    [balloonCount],
+  );
 
   return (
     <div className="fixed inset-0 z-[5] pointer-events-none overflow-hidden">
@@ -43,4 +50,4 @@ const FloatingBalloons = ({ count = 12 }: { count?: number }) => {
   );
 };
 
-export default FloatingBalloons;
+export default memo(FloatingBalloons);

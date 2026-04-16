@@ -1,26 +1,33 @@
-import { useMemo } from "react";
+import { memo, useMemo } from "react";
+
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 
 const Sparkles = ({ count = 20 }: { count?: number }) => {
-  const sparkles = useMemo(() =>
-    Array.from({ length: count }, (_, i) => ({
-      id: i,
-      top: Math.random() * 100,
-      left: Math.random() * 100,
-      delay: Math.random() * 3,
-      size: 4 + Math.random() * 8,
-    })), [count]);
+  const prefersReducedMotion = useReducedMotion();
+  const sparkleCount = prefersReducedMotion ? Math.ceil(count / 2) : count;
+  const sparkles = useMemo(
+    () =>
+      Array.from({ length: sparkleCount }, (_, i) => ({
+        id: i,
+        top: Math.random() * 100,
+        left: Math.random() * 100,
+        delay: Math.random() * 3,
+        size: 4 + Math.random() * 8,
+      })),
+    [sparkleCount],
+  );
 
   return (
-    <div className="absolute inset-0 pointer-events-none overflow-hidden">
-      {sparkles.map((s) => (
+    <div className="absolute inset-0 overflow-hidden pointer-events-none">
+      {sparkles.map((sparkle) => (
         <div
-          key={s.id}
-          className="absolute animate-sparkle text-primary"
+          key={sparkle.id}
+          className="absolute text-primary animate-sparkle"
           style={{
-            top: `${s.top}%`,
-            left: `${s.left}%`,
-            animationDelay: `${s.delay}s`,
-            fontSize: s.size,
+            top: `${sparkle.top}%`,
+            left: `${sparkle.left}%`,
+            animationDelay: `${sparkle.delay}s`,
+            fontSize: sparkle.size,
           }}
         >
           ✦
@@ -30,4 +37,4 @@ const Sparkles = ({ count = 20 }: { count?: number }) => {
   );
 };
 
-export default Sparkles;
+export default memo(Sparkles);

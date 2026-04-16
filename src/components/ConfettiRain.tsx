@@ -1,4 +1,6 @@
-import { useMemo } from "react";
+import { memo, useMemo } from "react";
+
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 
 const COLORS = [
   "bg-party-gold", "bg-party-pink", "bg-party-blue",
@@ -6,16 +8,22 @@ const COLORS = [
 ];
 
 const ConfettiRain = ({ count = 50 }: { count?: number }) => {
-  const pieces = useMemo(() =>
-    Array.from({ length: count }, (_, i) => ({
-      id: i,
-      left: Math.random() * 100,
-      delay: Math.random() * 8,
-      duration: 4 + Math.random() * 6,
-      size: 6 + Math.random() * 8,
-      color: COLORS[Math.floor(Math.random() * COLORS.length)],
-      rotation: Math.random() * 360,
-    })), [count]);
+  const prefersReducedMotion = useReducedMotion();
+  const pieceCount = prefersReducedMotion ? Math.ceil(count / 3) : count;
+  const pieces = useMemo(
+    () =>
+      Array.from({ length: pieceCount }, (_, i) => ({
+        id: i,
+        left: Math.random() * 100,
+        delay: Math.random() * 8,
+        duration: 4 + Math.random() * 6,
+        size: 6 + Math.random() * 8,
+        color: COLORS[Math.floor(Math.random() * COLORS.length)],
+        rotation: Math.random() * 360,
+        borderRadius: Math.random() > 0.5 ? "50%" : "2px",
+      })),
+    [pieceCount],
+  );
 
   return (
     <div className="fixed inset-0 z-10 pointer-events-none overflow-hidden">
@@ -29,7 +37,7 @@ const ConfettiRain = ({ count = 50 }: { count?: number }) => {
             height: p.size * 0.6,
             animationDelay: `${p.delay}s`,
             animationDuration: `${p.duration}s`,
-            borderRadius: Math.random() > 0.5 ? "50%" : "2px",
+            borderRadius: p.borderRadius,
             transform: `rotate(${p.rotation}deg)`,
           }}
         />
@@ -38,4 +46,4 @@ const ConfettiRain = ({ count = 50 }: { count?: number }) => {
   );
 };
 
-export default ConfettiRain;
+export default memo(ConfettiRain);

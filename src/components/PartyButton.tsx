@@ -1,18 +1,36 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 interface PartyButtonProps {
   onClick?: () => void;
 }
 
+const CLICK_ANIMATION_MS = 600;
+
 const PartyButton = ({ onClick }: PartyButtonProps) => {
   const [clicked, setClicked] = useState(false);
   const [showMessage, setShowMessage] = useState(false);
+  const resetTimeoutRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (resetTimeoutRef.current !== null) {
+        window.clearTimeout(resetTimeoutRef.current);
+      }
+    };
+  }, []);
 
   const handleClick = () => {
+    if (resetTimeoutRef.current !== null) {
+      window.clearTimeout(resetTimeoutRef.current);
+    }
+
     setClicked(true);
     setShowMessage(true);
     onClick?.();
-    setTimeout(() => setClicked(false), 600);
+
+    resetTimeoutRef.current = window.setTimeout(() => {
+      setClicked(false);
+    }, CLICK_ANIMATION_MS);
   };
 
   return (
@@ -30,13 +48,14 @@ const PartyButton = ({ onClick }: PartyButtonProps) => {
       </button>
 
       {showMessage && (
-        <div className="animate-bounce-in text-center space-y-3 max-w-lg">
+        <div className="max-w-lg space-y-3 text-center animate-bounce-in">
           <p className="text-3xl md:text-5xl font-display font-black text-gradient-gold">
             29 never looked so 25
           </p>
           <p className="text-2xl md:text-4xl font-arabic font-bold text-gradient-party" dir="rtl">
-٢٩ فصل جميل يضيف لك أكثر          </p>
-          <div className="text-4xl mt-4">🎂🎉🥳🎊🎈</div>
+            ٢٩ فصل جميل يضيف لك أكثر
+          </p>
+          <div className="mt-4 text-4xl">🎂🎉🥳🎊🎈</div>
         </div>
       )}
     </div>
